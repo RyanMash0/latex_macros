@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage{rmash-macros}
+\usepackage{geometry}
+
+\geometry{margin=1in}
+
+\begin{document}
+\begin{center}
+	\Large{Macros Demo}
+\end{center}
+
+\paragraph*{Var and Multivar}
+\begin{itemize}
+	\item Var: $\var{a, x}{lu}{n},\, \var{\parens*{\var{\beta}{l}{k}}, x_\alpha}{ul}{i}$
+	\item Multivar: 
+		\begin{align*}
+		& \multivar{\alpha, x}{lu}{1}{n}{+}, \\
+		& \multivar{x, \parens*{\multivar{a}{l}{1}{n}{-}}, y}{uul}{k}{m}{,}
+		\end{align*}
+\end{itemize}
+
+\paragraph*{Sets}
+\begin{itemize}
+	\item Basic Set: $\mathset{x}{x \in A}$
+	\item Open Interval: $\ointerval{a}{b}$
+	\item Closed Interval: $\cinterval{a}{b}$
+\end{itemize}
+
+\paragraph*{Automatically Scaling Brackets}
+\begin{itemize}
+	\item Parenthesis, Brackets, Curly Braces:
+		\begin{equation*}
+			\parens*{\frac{x^{n}}{n!}}, \qquad \bracks*{\frac{x^{n}}{n!}}, \qquad \braces*{\frac{x^{n}}{n!}}
+		\end{equation*}
+\end{itemize}
+
+\paragraph*{Symbols and Math Mode Words}
+\begin{itemize}
+	\item Image Over a Set: $\im{A}$
+	\item Zero Element (Vector Spaces): $\zero$
+	\item Bold Center Dot: $x \bcdot y$
+	\item Math ``and'': $x \mathand y,\, x \mathand[\ ] y$
+	\item Math ``or'': $x \mathor y,\, x \mathor[\ ] y$
+	\item Math ``for'': $x \mathfor y,\, x \mathfor[\ ] y$
+	\item Math ``if'': $x \mathif y$
+\end{itemize}
+
+\paragraph*{Special Sets Symbols}
+\begin{itemize}
+	\item Special Sets: $\C,\, \R,\, \Q,\, \Z,\, \N$
+	\item Vector Spaces Over Special Fields: $\vecC,\, \vecC[k],\, \vecR,\, \vecR[k],\, \vecQ,\, \vecQ[k]$
+	\item Cartesian Products Over Special Sets: $\Zprod,\, \Zprod[k],\, \Nprod,\, \Nprod[k]$
+	\item Open Cover Set Symbols: $\calU,\, \calV$
+	\item Set of Continuous Functions on an Interval: $\contfuncs,\, \contfuncs[\cinterval{0}{1}],\, \contfuncs[X]$
+	\item Set of $n$-times Continuously Differentiable Functions on an Interval: $\ncontfuncs,\, \ncontfuncs[][\cinterval{0}{1}],\, \ncontfuncs[\infty][X]$
+\end{itemize}
+
+\paragraph*{Common Constructions}
+\begin{itemize}
+	\item Sequence: $\sequence,\, \sequence[][k][3],\, \sequence[y][][5]$
+	\item Sequence with Brackets: $\bsequence,\, \bsequence[][k][3],\, \bsequence[y][][5]$
+	\item Open Ball/Neighborhood: $\ball,\, \ball[][][X],\, \ball[y][\epsilon]$
+	\item Open Cover: $\cover,\, \cover[G],\, \cover[][i][\mathcal{I}],\, \covernosub,\, \covernosub[\ball[x_\alpha]]$
+	\item Finite Open Cover: $\finitecover,\, \finitecover[][k][4][m],\, \finitecover[G][][][k],\, \finitecovernosub[\ball[][r_i]]$
+\end{itemize}
+
+\paragraph*{Geometric Structures on Sets (Auto Scale)}
+\begin{itemize}
+	\item Absolute Value: $\abs,\, \abs[y],\, \eabs$
+	\item Metric/Distance Function: $\dist,\, \dist[][x_n],\, \sdist,\, \sdist[Y][y][y_n],\, \edist,\, \esdist[Y]$
+	\item Norm: $\norm,\, \norm[w],\, \snorm,\, \snorm[W][u],\, \enorm,\, \esnorm[W]$
+	\item P-Norm: $\pnorm,\, \pnorm[\sup][w],\, \spnorm[2],\, \spnorm[][W][u],\, \epnorm[n],\, \espnorm[W]$
+	\item Inner Product: $\inprod,\, \inprod[][v_n],\, \sinprod,\, \sinprod[W][w][e_n],\, \einprod,\, \esinprod[Y]$
+\end{itemize}
+
+\paragraph*{Special Spaces}
+\begin{itemize}
+	\item Metric Space: $\metricspace,\, \metricspace[X],\, \metricspace[Y],\, \metricspace[][\enorm],\, \metricspace[\R][\epnorm[2]]$
+	\item Normed Vector Space: $\normedspace,\, \normedspace[W],\, \normedspace[][\epnorm]$
+	\item Inner Product Space: $\inprodspace,\, \inprodspace[W]$
+\end{itemize}
+
+\end{document}
