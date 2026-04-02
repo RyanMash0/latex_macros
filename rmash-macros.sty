@@ -35,6 +35,13 @@
 \rmash@newlist{alphapar}{\alph*}{CenterPar}{\enumparlabel}
 \rmash@newlist{arabicpar}{\arabic*}{CenterPar}{\enumparlabel}
 
+% Proof Box
+\newenvironment{proofbox}
+{\begin{containerbox}
+	\begin{proof}}
+	{\end{proof}
+\end{containerbox}}
+
 % Sets
 \DeclarePairedDelimiterX{\mathset}[2]{\lbrace}{\rbrace}{#1 : #2}
 \DeclarePairedDelimiterX{\ointerval}[2]{\lparen}{\rparen}{#1, #2}
@@ -45,11 +52,14 @@
 \DeclarePairedDelimiter{\bracks}{\lbrack}{\rbrack}
 \DeclarePairedDelimiter{\braces}{\lbrace}{\rbrace}
 
-% Image
+% Math Operators
 \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\SPAN}{span}
 
 % Symbols
 \newcommand{\zero}{\bm{0}}
+\newcommand{\one}{\bm{1}}
 \newcommand{\bcdot}{\bm{\cdot}}
 
 % Math Mode Words
@@ -65,42 +75,48 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\cont}[1][k]{\mathcal{C}^{#1}}
 
 % Vector Spaces/Cartesian Products Over Sets
 \newcommand{\vecC}[1][n]{\mathbb{C}^{#1}}
 \newcommand{\vecR}[1][n]{\mathbb{R}^{#1}}
 \newcommand{\vecQ}[1][n]{\mathbb{Q}^{#1}}
-\newcommand{\Zprod}[1][n]{\mathbb{Z}^{#1}}
-\newcommand{\Nprod}[1][n]{\mathbb{N}^{#1}}
+\newcommand{\prodZ}[1][n]{\mathbb{Z}^{#1}}
+\newcommand{\prodN}[1][n]{\mathbb{N}^{#1}}
 
 % Open Cover Symbols
 \newcommand{\calU}{\mathcal{U}}
 \newcommand{\calV}{\mathcal{V}}
 
+% Inverse
+\newcommand{\inv}[1]{{#1}^{-1}}
+
+% Span
+\DeclarePairedDelimiterXPP{\mathspan}[1]{\SPAN}{\lparen}{\rparen}{}{#1}
 
 % Functions Associated with Special Spaces
 \DeclarePairedDelimiter{\ABS}{\lvert}{\rvert}
 \DeclarePairedDelimiterXPP{\DIST}[4]{#4_{#1}}{\lparen}{\rparen}{}{#2, #3}
-\DeclarePairedDelimiterXPP{\NORM}[2]{}{\lVert}{\rVert}{^{#1}}{#2}
-\DeclarePairedDelimiterXPP{\PNORM}[3]{}{\lVert}{\rVert}{_{#1}^{#2}}{#3}
+\DeclarePairedDelimiterX{\NORM}[1]{\lVert}{\rVert}{#1}
+% \DeclarePairedDelimiterXPP{\PNORM}[3]{}{\lVert}{\rVert}{_{#1}^{#2}}{#3}
 \DeclarePairedDelimiterXPP{\INPROD}[3]{}{\langle}{\rangle}{^{#1}}{#2, #3}
 
 % For Special Spaces
 \DeclarePairedDelimiterXPP{\TWOARGSPACE}[4]{}{\lparen}{\rparen}{}{#1, {#2^{#4}}_{#3}}
 
 % Common Constructions
-\DeclarePairedDelimiterXPP{\SEQUENCE}[3]{}{\lparen}{\rparen}{_{#2 = #3}^{\infty}}{#1_{#2}}
-\DeclarePairedDelimiterXPP{\BSEQUENCE}[3]{}{\lbrace}{\rbrace}{_{#2 = #3}^{\infty}}{#1_{#2}}
+\DeclarePairedDelimiterXPP{\SEQUENCE}[4]{}{\lparen}{\rparen}{_{#3 = #4}^{\infty}}{#1_{#2}}
+\DeclarePairedDelimiterXPP{\BSEQUENCE}[4]{}{\lbrace}{\rbrace}{_{#3 = #4}^{\infty}}{#1_{#2}}
 \DeclarePairedDelimiterXPP{\COVER}[4]{}{\lbrace}{\rbrace}{_{#3 \in #4}}{#1_{#2}}
 \DeclarePairedDelimiterXPP{\FINITECOVER}[5]{}{\lbrace}{\rbrace}{_{#3 = #4}^{#5}}{#1_{#2}}
 \DeclarePairedDelimiterXPP{\BALL}[3]{B_{#3}}{\lparen}{\rparen}{}{#2, #1}
+\DeclarePairedDelimiterXPP{\CBALL}[3]{\overline{B_{#3}}}{\lparen}{\rparen}{}{#2, #1}
 \DeclarePairedDelimiterXPP{\CONTFUNCS}[2]{\mathcal{C}^{#1}}{\lparen}{\rparen}{}{#2}
-
+\DeclarePairedDelimiterXPP{\littleo}[1]{o}{\lparen}{\rparen}{}{#1}
 
 % Absolute Value Variants
 \NewDocumentCommand{\eabs}{}{\ABS*{{\bcdot}}}
 \NewDocumentCommand{\abs}{O{x}}{\ABS*{#1}}
-
 
 % User commands defined using LaTeX3/expl3 code
 \ExplSyntaxOn
@@ -116,10 +132,16 @@
 %- Sequence Variants ---------------------------------------------------------%
 
 \NewDocumentCommand{\sequence}{O{} O{} O{}}{
-	\rmash_sequence:nnn {#1} {#2} {#3}
+	\rmash_sequence:nnnn {#1} {#2} {#3} { t }
+}
+\NewDocumentCommand{\sequencenosub}{O{} O{} O{}}{
+	\rmash_sequence:nnnn {#1} {#2} {#3} {}
 }
 \NewDocumentCommand{\bsequence}{O{} O{} O{}}{
-	\rmash_bsequence:nnn {#1} {#2} {#3}
+	\rmash_bsequence:nnnn {#1} {#2} {#3} { t }
+}
+\NewDocumentCommand{\bsequencenosub}{O{} O{} O{}}{
+	\rmash_bsequence:nnnn {#1} {#2} {#3} {}
 }
 
 %- Cover Variants ------------------------------------------------------------%
@@ -140,6 +162,7 @@
 %- Ball ----------------------------------------------------------------------%
 
 \NewDocumentCommand{\ball}{O{} O{} O{}}{\rmash_ball:nnn {#1} {#2} {#3}}
+\NewDocumentCommand{\cball}{O{} O{} O{}}{\rmash_cball:nnn {#1} {#2} {#3}}
 
 %- Sets of Continuous/Smooth Functions ---------------------------------------%
 
@@ -478,7 +501,8 @@
 	\tl_set:Nn \l_rmash_sup_tl { \tl_if_blank:nTF {#1} {} {\parens{#1}} }
 	\tl_set:Nn \l_rmash_var_tl { \tl_if_blank:nTF {#2} {v} {#2} }
 
-	\NORM*{\l_rmash_sup_tl}{\l_rmash_var_tl}
+	\NORM*{\l_rmash_var_tl}
+	\tl_if_blank:nF {#1} {\sp{\l_rmash_sup_tl}}
 	\group_end:
 }
 
@@ -490,7 +514,8 @@
 	\tl_set:Nn \l_rmash_sup_tl { \tl_if_blank:nTF {#2} {} {\parens{#2}} }
 	\tl_set:Nn \l_rmash_var_tl { \tl_if_blank:nTF {#3} {v} {#3} }
 
-	\PNORM*{\l_rmash_sub_tl}{\l_rmash_sup_tl}{\l_rmash_var_tl}
+	\NORM*{\l_rmash_var_tl} \sb{\l_rmash_sub_tl}
+	\tl_if_blank:nF {#2} {\sp{\l_rmash_sup_tl}}
 	\group_end:
 }
 
@@ -544,25 +569,35 @@
 }
 
 %-----------------------------------------------------------------------------%
-\cs_new:Npn \rmash_sequence:nnn #1 #2 #3 {
+\cs_new:Npn \rmash_sequence:nnnn #1 #2 #3 #4 {
 	\group_begin:
+	\str_if_eq:eeTF { #4 } { t } {
+		\tl_set:Nn \l_rmash_sub_tl { \tl_if_blank:nTF {#2} {n} {#2} }
+	} {
+		\tl_set:Nn \l_rmash_sub_tl {}
+	}
 	\tl_set:Nn \l_rmash_var_tl { \tl_if_blank:nTF {#1} {x} {#1} }
 	\tl_set:Nn \l_rmash_idx_tl { \tl_if_blank:nTF {#2} {n} {#2} }
 	\tl_set:Nn \l_rmash_num_tl { \tl_if_blank:nTF {#3} {1} {#3} }
 
-	\SEQUENCE*{\l_rmash_var_tl}{\l_rmash_idx_tl}{\l_rmash_num_tl}
+	\SEQUENCE*{\l_rmash_var_tl}{\l_rmash_sub_tl}{\l_rmash_idx_tl}{\l_rmash_num_tl}
 	\group_end:
 }
 
 %-----------------------------------------------------------------------------%
 
-\cs_new:Npn \rmash_bsequence:nnn #1 #2 #3 {
+\cs_new:Npn \rmash_bsequence:nnnn #1 #2 #3 #4 {
 	\group_begin:
+	\str_if_eq:eeTF { #4 } { t } {
+		\tl_set:Nn \l_rmash_sub_tl { \tl_if_blank:nTF {#2} {n} {#2} }
+	} {
+		\tl_set:Nn \l_rmash_sub_tl {}
+	}
 	\tl_set:Nn \l_rmash_var_tl { \tl_if_blank:nTF {#1} {x} {#1} }
 	\tl_set:Nn \l_rmash_idx_tl { \tl_if_blank:nTF {#2} {n} {#2} }
 	\tl_set:Nn \l_rmash_num_tl { \tl_if_blank:nTF {#3} {1} {#3} }
 
-	\BSEQUENCE*{\l_rmash_var_tl}{\l_rmash_idx_tl}{\l_rmash_num_tl}
+	\BSEQUENCE*{\l_rmash_var_tl}{\l_rmash_sub_tl}{\l_rmash_idx_tl}{\l_rmash_num_tl}
 	\group_end:
 }
 
@@ -610,6 +645,18 @@
 	\tl_set:Nn \l_rmash_sub_tl { \tl_if_blank:nTF {#3} {} {#3} }
 
 	\BALL*{\l_rmash_rinput_tl}{\l_rmash_linput_tl}{\l_rmash_sub_tl}
+	\group_end:
+}
+
+%-----------------------------------------------------------------------------%
+
+\cs_new:Npn \rmash_cball:nnn #1 #2 #3 {
+	\group_begin:
+	\tl_set:Nn \l_rmash_linput_tl { \tl_if_blank:nTF {#1} {x} {#1} }
+	\tl_set:Nn \l_rmash_rinput_tl { \tl_if_blank:nTF {#2} {r} {#2} }
+	\tl_set:Nn \l_rmash_sub_tl { \tl_if_blank:nTF {#3} {} {#3} }
+
+	\CBALL*{\l_rmash_rinput_tl}{\l_rmash_linput_tl}{\l_rmash_sub_tl}
 	\group_end:
 }
 
